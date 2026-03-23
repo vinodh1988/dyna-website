@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capabilities - Dynaworld</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid var(--secondary-color);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .search-box button:hover {
+            background-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">Dynaworld</a>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="capabilities.html">Capabilities</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1>DynaTrace Capabilities</h1>
+            <p>Comprehensive list of features and capabilities that make DynaTrace the industry-leading APM solution</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Search Functionality -->
+        <section>
+            <h2>Search Capabilities</h2>
+            <div class="search-box">
+                <input type="text" id="capabilitySearch" placeholder="Search capabilities..." onkeyup="filterCapabilities(this.value)">
+                <button onclick="clearSearch()">Clear</button>
+            </div>
+        </section>
+
+        <!-- Monitoring Capabilities -->
+        <section>
+            <h2>🔍 Monitoring Capabilities</h2>
+            <div class="capabilities-list">
+                <div class="capability-item">
+                    <div class="capability-icon">📊</div>
+                    <div>
+                        <h4>Application Performance Monitoring</h4>
+                        <p>Monitor application health, performance metrics, and user experience in real-time.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">⚙️</div>
+                    <div>
+                        <h4>Infrastructure Monitoring</h4>
+                        <p>Monitor servers, cloud resources, containers, and Kubernetes clusters.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">👥</div>
+                    <div>
+                        <h4>Real User Monitoring</h4>
+                        <p>Track real user experiences, session replay, and user behavior analytics.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🔗</div>
+                    <div>
+                        <h4>Distributed Tracing</h4>
+                        <p>Trace transactions end-to-end across microservices and serverless architectures.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🗄️</div>
+                    <div>
+                        <h4>Database Performance Monitoring</h4>
+                        <p>Monitor database performance, queries, indexes, and transactions.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🐳</div>
+                    <div>
+                        <h4>Container & Kubernetes Monitoring</h4>
+                        <p>Monitor Docker containers, Kubernetes clusters with full observability.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">☁️</div>
+                    <div>
+                        <h4>Cloud Monitoring</h4>
+                        <p>Monitor AWS, Azure, Google Cloud resources with native integrations.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🌐</div>
+                    <div>
+                        <h4>API Monitoring</h4>
+                        <p>Monitor API endpoints, response times, and integration performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics & Intelligence -->
+        <section>
+            <h2>🧠 Analytics & Intelligence</h2>
+            <div class="capabilities-list">
+                <div class="capability-item">
+                    <div class="capability-icon">🤖</div>
+                    <div>
+                        <h4>AI-Powered Anomaly Detection</h4>
+                        <p>Automatically detect unusual patterns and potential issues before they affect users.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🔍</div>
+                    <div>
+                        <h4>Intelligent Root Cause Analysis</h4>
+                        <p>AI-driven correlation of metrics to identify root causes of issues.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">⚠️</div>
+                    <div>
+                        <h4>Predictive Analytics</h4>
+                        <p>Predict performance issues and capacity problems before they occur.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📊</div>
+                    <div>
+                        <h4>Advanced Analytics Engine</h4>
+                        <p>Comprehensive analytics engine for deep data analysis and insights.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📈</div>
+                    <div>
+                        <h4>Trend Analysis</h4>
+                        <p>Identify trends and patterns in your monitoring data over time.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">💡</div>
+                    <div>
+                        <h4>Intelligent Recommendations</h4>
+                        <p>Get actionable recommendations for optimization and improvements.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🎯</div>
+                    <div>
+                        <h4>Impact Analysis</h4>
+                        <p>Understand the business impact of performance issues and changes.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📱</div>
+                    <div>
+                        <h4>User Experience Analytics</h4>
+                        <p>Advanced analytics on user experience metrics and sentiment analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alerting & Notification -->
+        <section>
+            <h2>🔔 Alerting & Notification</h2>
+            <div class="capabilities-list">
+                <div class="capability-item">
+                    <div class="capability-icon">⚡</div>
+                    <div>
+                        <h4>Smart Alerting</h4>
+                        <p>Intelligent alerts that reduce alert fatigue and focus on critical issues.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📧</div>
+                    <div>
+                        <h4>Multi-Channel Notifications</h4>
+                        <p>Send alerts via email, SMS, Slack, Teams, PagerDuty, and more.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🎯</div>
+                    <div>
+                        <h4>Alert Routing</h4>
+                        <p>Route alerts to appropriate teams based on custom rules and conditions.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📞</div>
+                    <div>
+                        <h4>Escalation Policies</h4>
+                        <p>Automated escalation policies for critical issues and outages.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🔕</div>
+                    <div>
+                        <h4>Alert Suppression</h4>
+                        <p>Suppress non-critical alerts during maintenance windows.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📊</div>
+                    <div>
+                        <h4>Notification Analytics</h4>
+                        <p>Analyze alert patterns and optimize alerting rules.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">⚙️</div>
+                    <div>
+                        <h4>Custom Alert Rules</h4>
+                        <p>Create custom alert rules based on metrics, logs, and events.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🔗</div>
+                    <div>
+                        <h4>Webhook Integration</h4>
+                        <p>Send alert notifications to custom webhooks and external systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboards & Reporting -->
+        <section>
+            <h2>📊 Dashboards & Reporting</h2>
+            <div class="capabilities-list">
+                <div class="capability-item">
+                    <div class="capability-icon">🎨</div>
+                    <div>
+                        <h4>Custom Dashboards</h4>
+                        <p>Create fully customizable dashboards with drag-and-drop widgets.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📈</div>
+                    <div>
+                        <h4>Real-Time Visualizations</h4>
+                        <p>Real-time charts, graphs, and visualizations of your metrics.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📋</div>
+                    <div>
+                        <h4>Automated Reports</h4>
+                        <p>Generate and schedule reports automatically for stakeholders.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📤</div>
+                    <div>
+                        <h4>Report Export</h4>
+                        <p>Export reports in PDF, Excel, and other formats.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">👥</div>
+                    <div>
+                        <h4>Custom Reports</h4>
+                        <p>Create custom reports with your specific metrics and KPIs.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🔒</div>
+                    <div>
+                        <h4>Report Scheduling</h4>
+                        <p>Schedule reports to be sent automatically on regular intervals.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">💾</div>
+                    <div>
+                        <h4>Report Templates</h4>
+                        <p>Pre-built report templates for common use cases.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🌐</div>
+                    <div>
+                        <h4>Shared Dashboards</h4>
+                        <p>Share dashboards with teams and external stakeholders.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integration & Extensibility -->
+        <section>
+            <h2>🔌 Integration & Extensibility</h2>
+            <div class="capabilities-list">
+                <div class="capability-item">
+                    <div class="capability-icon">🔗</div>
+                    <div>
+                        <h4>REST APIs</h4>
+                        <p>Comprehensive REST APIs for all DynaTrace functionality.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📊</div>
+                    <div>
+                        <h4>Data Ingestion APIs</h4>
+                        <p>Ingest custom metrics, logs, and events from any source.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🤖</div>
+                    <div>
+                        <h4>Pre-built Integrations</h4>
+                        <p>Pre-built integrations with 500+ popular tools and platforms.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">⚙️</div>
+                    <div>
+                        <h4>Custom Extensions</h4>
+                        <p>Build custom extensions and plugins for specific needs.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🔄</div>
+                    <div>
+                        <h4>Webhook Support</h4>
+                        <p>Webhook integration for real-time event delivery.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📱</div>
+                    <div>
+                        <h4>Mobile Applications</h4>
+                        <p>iOS and Android apps for monitoring on-the-go.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🛠️</div>
+                    <div>
+                        <h4>Plugin Marketplace</h4>
+                        <p>Access a marketplace of community and vendor plugins.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🌐</div>
+                    <div>
+                        <h4>Multi-Platform Support</h4>
+                        <p>Support for Java, Python, Node.js, .NET, Go, and more.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security & Compliance -->
+        <section>
+            <h2>🔐 Security & Compliance</h2>
+            <div class="capabilities-list">
+                <div class="capability-item">
+                    <div class="capability-icon">🔒</div>
+                    <div>
+                        <h4>Data Encryption</h4>
+                        <p>End-to-end encryption for data in transit and at rest.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">👤</div>
+                    <div>
+                        <h4>Access Control</h4>
+                        <p>Role-based access control (RBAC) with fine-grained permissions.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📝</div>
+                    <div>
+                        <h4>Audit Logging</h4>
+                        <p>Comprehensive audit logs of all system and user activities.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">✅</div>
+                    <div>
+                        <h4>Compliance Standards</h4>
+                        <p>Compliance with SOC 2, GDPR, HIPAA, and other standards.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🔑</div>
+                    <div>
+                        <h4>API Authentication</h4>
+                        <p>OAuth, API tokens, and other authentication methods.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🛡️</div>
+                    <div>
+                        <h4>Multi-Factor Authentication</h4>
+                        <p>MFA support for account security.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🌐</div>
+                    <div>
+                        <h4>Data Residency</h4>
+                        <p>Data residency options for compliance with local regulations.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">🔍</div>
+                    <div>
+                        <h4>Threat Detection</h4>
+                        <p>Advanced threat detection and security monitoring capabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Dynaworld - DynaTrace Observability Platform. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <p>Empowering Digital Transformation Through Advanced Observability</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function filterCapabilities(searchTerm) {
+            const items = document.querySelectorAll('.capability-item');
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm.toLowerCase())) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function clearSearch() {
+            document.getElementById('capabilitySearch').value = '';
+            filterCapabilities('');
+        }
+    </script>
+</body>
+</html>

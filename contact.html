@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Dynaworld</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .contact-info h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .contact-info p {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-info p::before {
+            font-size: 1.5rem;
+            min-width: 1.5rem;
+        }
+
+        .contact-info-email p::before {
+            content: "✉️";
+        }
+
+        .contact-info-phone p::before {
+            content: "☎️";
+        }
+
+        .contact-info-address p::before {
+            content: "📍";
+        }
+
+        .contact-info-support p::before {
+            content: "🙋";
+        }
+
+        .form-section {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .response-message {
+            display: none;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .response-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .response-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">Dynaworld</a>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="capabilities.html">Capabilities</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1>Get In Touch</h1>
+            <p>Have questions about DynaTrace? We'd love to hear from you!</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Contact Methods & Form -->
+        <section>
+            <h2>Contact Information & Form</h2>
+            
+            <div class="contact-container">
+                <!-- Contact Information -->
+                <div>
+                    <div class="contact-info contact-info-email">
+                        <h3>Email Us</h3>
+                        <p><strong>General Inquiry:</strong> info@dynaworld.com</p>
+                        <p><strong>Sales:</strong> sales@dynaworld.com</p>
+                        <p><strong>Support:</strong> support@dynaworld.com</p>
+                        <p><strong>Technical:</strong> tech@dynaworld.com</p>
+                    </div>
+
+                    <div class="contact-info contact-info-phone">
+                        <h3>Call Us</h3>
+                        <p><strong>General:</strong> +1 (800) 555-0100</p>
+                        <p><strong>Support (24/7):</strong> +1 (800) 555-0100</p>
+                        <p><strong>International:</strong> +1 (315) 555-0101</p>
+                    </div>
+
+                    <div class="contact-info contact-info-address">
+                        <h3>Visit Us</h3>
+                        <p><strong>Headquarters:</strong></p>
+                        <p>123 Innovation Drive<br>San Francisco, CA 94105<br>United States</p>
+                    </div>
+
+                    <div class="contact-info contact-info-support">
+                        <h3>Support Hours</h3>
+                        <p><strong>24/7 Technical Support:</strong> Always available for our customers</p>
+                        <p><strong>Business Hours Support:</strong> Monday - Friday, 9 AM - 6 PM EST</p>
+                        <p><strong>Response Time:</strong> Within 1 hour for critical issues</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="form-section">
+                    <h3>Contact Form</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Type of Inquiry</label>
+                            <select id="type" name="type" style="width: 100%; padding: 0.8rem; border: 2px solid var(--secondary-color); border-radius: 5px; font-family: inherit;">
+                                <option value="">Select an option...</option>
+                                <option value="sales">Sales Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="demo">Request a Demo</option>
+                                <option value="pricing">Pricing Information</option>
+                                <option value="partnership">Partnership Opportunity</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+
+                        <button type="submit" class="cta-button" style="width: 100%; padding: 1rem;">Send Message</button>
+                        <div id="responseMessage" class="response-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section>
+            <h2>Frequently Asked Questions</h2>
+            <div class="capabilities-list">
+                <div class="capability-item">
+                    <div class="capability-icon">❓</div>
+                    <div>
+                        <h4>What is the typical implementation time for DynaTrace?</h4>
+                        <p>Most organizations can get up and running with DynaTrace within 1-2 weeks. The exact timeline depends on your infrastructure complexity and number of applications.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">❓</div>
+                    <div>
+                        <h4>Does DynaTrace support on-premises deployment?</h4>
+                        <p>Yes, DynaTrace offers both cloud-based SaaS and on-premises deployment options. We can help you choose the right deployment model for your needs.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">❓</div>
+                    <div>
+                        <h4>What programming languages are supported?</h4>
+                        <p>DynaTrace supports Java, Python, Node.js, .NET, Go, PHP, C++, and many more. Check our documentation for the complete list.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">❓</div>
+                    <div>
+                        <h4>How is pricing calculated?</h4>
+                        <p>DynaTrace pricing is based on the number of consumed gigabytes (GB) of data per month. We provide transparent pricing with no hidden fees. Contact sales for a customized quote.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">❓</div>
+                    <div>
+                        <h4>What support options are available?</h4>
+                        <p>We offer 24/7 global support with different support tiers depending on your subscription level. Enterprise customers get dedicated support specialists.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">❓</div>
+                    <div>
+                        <h4>Can DynaTrace integrate with our existing tools?</h4>
+                        <p>Yes! DynaTrace has 500+ pre-built integrations and provides comprehensive APIs for custom integrations with virtually any tool in your stack.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">❓</div>
+                    <div>
+                        <h4>Is there a free trial available?</h4>
+                        <p>Yes, we offer a 30-day free trial with full access to all features. No credit card required to get started.</p>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">❓</div>
+                    <div>
+                        <h4>How is my data secured in DynaTrace?</h4>
+                        <p>DynaTrace uses end-to-end encryption, compliance with SOC 2, GDPR, HIPAA, and other security standards. We maintain multiple secure data centers globally.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="text-align: center; background: linear-gradient(135deg, #003366 0%, #0066cc 100%); color: white;">
+            <h2 style="color: white;">Ready to Get Started?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Start your free trial today and see how DynaTrace can transform your observability.</p>
+            <a href="#contactForm" class="cta-button">Request a Demo</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Dynaworld - DynaTrace Observability Platform. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="capabilities.html">Capabilities</a>
+            <a href="about.html">About Us</a>
+        </div>
+        <p>Empowering Digital Transformation Through Advanced Observability</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Enhanced form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                company: formData.get('company'),
+                phone: formData.get('phone'),
+                subject: formData.get('subject'),
+                type: formData.get('type'),
+                message: formData.get('message')
+            };
+
+            // Validation
+            if (!data.name.trim() || !data.email.trim() || !data.subject.trim() || !data.message.trim()) {
+                showResponse('Please fill in all required fields', 'error');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                showResponse('Please enter a valid email address', 'error');
+                return;
+            }
+
+            // Simulate successful submission
+            console.log('Form submitted:', data);
+            showResponse('Thank you for your message! We will get back to you within 24 hours.', 'success');
+            document.getElementById('contactForm').reset();
+        });
+
+        function showResponse(message, type) {
+            const responseMsg = document.getElementById('responseMessage');
+            responseMsg.textContent = message;
+            responseMsg.className = 'response-message ' + type;
+            responseMsg.style.display = 'block';
+
+            if (type === 'success') {
+                setTimeout(() => {
+                    responseMsg.style.display = 'none';
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
