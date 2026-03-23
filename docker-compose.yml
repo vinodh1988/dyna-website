@@ -1,0 +1,9 @@
+services:
+  dynaworld:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dynaworld-nginx
+    ports:
+      - "8080:80"
+    restart: unless-stopped

@@ -134,6 +134,38 @@ The website uses Unicode emoji icons for visual appeal:
 - Safari (latest)
 - Mobile browsers (iOS Safari, Chrome Mobile)
 
+### Deployment to /var/www/html
+
+To deploy the website to Apache's default web directory, use the following command:
+
+```bash
+# Copy all files except .git directory to /var/www/html
+rsync -av --exclude='.git' ./ /var/www/html/
+```
+
+**Alternative using cp command:**
+```bash
+# Copy all files except .git to /var/www/html
+cp -r $(ls -A | grep -v '\.git') /var/www/html/
+```
+
+**On Windows (PowerShell):**
+```powershell
+# Copy all files except .git to /var/www/html
+Copy-Item -Path * -Destination /var/www/html/ -Recurse -Exclude '.git'
+```
+
+**Verify the deployment:**
+```bash
+ls -la /var/www/html/
+```
+
+After deployment, ensure proper permissions:
+```bash
+sudo chown -R www-data:www-data /var/www/html/
+sudo chmod -R 755 /var/www/html/
+```
+
 ## 📱 Responsive Breakpoints
 
 - **Desktop**: 1200px and above
